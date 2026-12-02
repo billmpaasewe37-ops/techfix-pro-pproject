@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services-TechFix Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+    /* TechFix Pro - shared styles */
+:root{--primary:#2563eb;--primary-dark:#1d4ed8;--dark:#0f172a;--gold:#fbbf24;--light:#f4f6fb;--text:#0f172a;--muted:#5b6478;--line:#e2e6ef;--max:1100px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;line-height:1.6;color:var(--text);background:#fff}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}a{color:var(--primary);text-decoration:none}img{max-width:100%;display:block}
+.container{max-width:var(--max);margin:0 auto;padding:0 20px}
+section{padding:64px 0}.section-alt{background:var(--light)}.center{text-align:center}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.split{display:grid;gap:36px;grid-template-columns:1fr 1fr;align-items:center}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.muted{color:var(--muted)}.small{font-size:.85rem}
+
+/* buttons, headings */
+.btn{display:inline-block;padding:11px 22px;background:var(--primary);color:#fff;border:1px solid var(--primary);border-radius:8px;font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;margin:4px;transition:background .2s}
+.btn:hover{background:var(--primary-dark)}.btn-outline{background:transparent;border-color:rgba(255,255,255,.5)}
+.section-tag{color:var(--primary);font-weight:700;font-size:.85rem;margin-bottom:6px}
+.section-title{font-size:clamp(1.6rem,4vw,2.2rem)}
+.badge{display:inline-block;padding:4px 14px;border-radius:99px;background:rgba(251,191,36,.15);color:var(--gold);border:1px solid rgba(251,191,36,.5);font-size:.8rem;margin-bottom:18px}
+.badge-blue{background:var(--primary);color:#fff;border:0}
+.icon{width:46px;height:46px;border-radius:12px;background:rgba(37,99,235,.12);display:grid;place-items:center;font-size:1.4rem;margin-bottom:12px}
+.ticks{list-style:none;padding:0}.ticks li:before{content:"\2713  ";color:var(--primary);font-weight:700}
+
+/* placeholder photos: swap for real <img> tags */
+.photo{border-radius:14px;min-height:250px;display:grid;place-items:center;font-size:4rem;background:linear-gradient(135deg,#7c4a2d,#1f2937 60%,#0f766e)}
+.p2{background:linear-gradient(135deg,#8a5a3b,#7f1d1d 55%,#0f766e)}.p3{background:linear-gradient(135deg,#334155,#6366f1,#0ea5e9)}.p4{background:linear-gradient(135deg,#a16207,#334155)}.p5{background:linear-gradient(135deg,#065f46,#1e293b)}
+
+/* navbar */
+.navbar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:20}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:1.15rem}
+.menu{display:flex;gap:4px;align-items:center}
+.menu a,.drop-btn{padding:8px 12px;border-radius:8px;color:var(--text);background:none;border:0;font:inherit;font-size:.92rem;cursor:pointer}
+.menu a:hover,.drop-btn:hover{background:var(--light)}.menu a.active,.drop-btn.active{background:rgba(37,99,235,.12);color:var(--primary)}
+.dropdown{position:relative}.drop-menu{display:none;position:absolute;right:0;top:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px;min-width:140px}
+.dropdown.open .drop-menu{display:block}.drop-menu a{display:block}.burger{display:none}
+
+/* hero + page header */
+.hero{background:radial-gradient(circle at 20% 20%,#1e3a8a,transparent 55%),radial-gradient(circle at 80% 70%,#312e81,transparent 50%),#0b1224;color:#fff;text-align:center;padding:80px 0}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem)}.hero h1 span{color:var(--gold)}.hero p{max-width:620px;margin:0 auto 24px;color:#cbd5e1}
+.stats{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-top:44px}.stats b{display:block;font-size:1.8rem}.stats small{color:#94a3b8}
+.page-hero{background:var(--dark);color:#fff;text-align:center;padding:56px 0 44px}.page-hero p{color:#b6c0d4;margin:0 0 10px}
+.crumb{font-size:.85rem;color:#94a3b8}.crumb a{color:#60a5fa}
+
+/* newsletter, clients, testimonials, team */
+.newsletter{background:var(--dark);color:#fff;border-radius:16px;padding:36px;text-align:center;margin-top:44px}
+.newsletter form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.newsletter input{max-width:300px}
+.clients{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.clients span{padding:12px 22px;border:1px solid var(--line);border-radius:10px;font-weight:700;color:var(--muted)}
+.quote{font-style:italic}.team{text-align:center}.avatar{width:80px;height:80px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:2rem;color:#fff;background:linear-gradient(135deg,#3b82f6,#8b5cf6)}
+
+/* pricing + process */
+.price{font-size:2rem;font-weight:800}.price small{font-size:.9rem;color:var(--muted);font-weight:400}.popular{border:2px solid var(--primary)}
+.steps{counter-reset:s}.steps .card:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;font-weight:700;margin-bottom:10px}
+
+/* blog */
+.blog{display:grid;gap:28px;grid-template-columns:1fr 280px}
+.post{display:grid;grid-template-columns:240px 1fr;gap:18px;padding:0;overflow:hidden;margin-bottom:20px}.post .photo{border-radius:0;min-height:180px;font-size:3rem}.post-body{padding:18px}
+.side ul{padding:0;margin:0;list-style:none}.side li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:5px 12px;border-radius:99px;background:var(--light);font-size:.8rem;color:var(--muted)}
+
+/* gallery */
+.filters{display:flex;gap:8px;justify-content:center;margin-bottom:26px;flex-wrap:wrap}
+.filters button{padding:7px 18px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit}.filters button.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.gallery{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.gallery .photo{min-height:170px;font-size:2.6rem;cursor:zoom-in;position:relative}.gallery .photo small{position:absolute;bottom:8px;left:12px;font-size:.8rem;color:#fff}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:50;padding:20px}.lightbox.open{display:grid}
+.lightbox .photo{width:min(640px,100%);height:min(420px,70vh);font-size:6rem}.lightbox-close{position:absolute;top:10px;right:16px;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer}
+
+/* contact */
+.contact{display:grid;gap:28px;grid-template-columns:1fr 1.4fr}.info{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.row{display:grid;gap:12px;grid-template-columns:1fr 1fr}label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}.field{margin-bottom:12px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text)}
+.map{height:240px;border-radius:14px;display:grid;place-items:center;color:var(--muted);background:repeating-linear-gradient(45deg,var(--light),var(--light) 14px,var(--line) 14px,var(--line) 15px);margin-bottom:40px}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;background:#fff}summary{cursor:pointer;font-weight:600}
+.error{color:#dc2626;font-size:.85rem}.ok{color:#15803d}.newsletter .ok{color:#86efac}.newsletter .error{color:#fca5a5}
+
+/* footer */
+.footer{background:#0b1224;color:#cbd5e1;padding:48px 0 24px;font-size:.92rem}.footer h4{color:#fff;margin:0 0 10px}.footer a{display:block;color:#cbd5e1;padding:2px 0}
+.footer-grid{display:grid;gap:28px;grid-template-columns:2fr 1fr 1fr 1.4fr}.copyright{text-align:center;color:#64748b;border-top:1px solid #1e293b;margin:28px 20px 0;padding-top:16px}
+#to-top{position:fixed;right:16px;bottom:16px;width:42px;height:42px;border:0;border-radius:50%;background:var(--primary);color:#fff;font-size:1.2rem;cursor:pointer;display:none;z-index:15}
+.fade{animation:fade .4s ease}@keyframes fade{from{opacity:0}to{opacity:1}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* responsive */
+@media(max-width:860px){.blog,.contact{grid-template-columns:1fr}}
+@media(max-width:760px){.split{grid-template-columns:1fr}section{padding:44px 0}.footer-grid{grid-template-columns:1fr 1fr}
+.burger{display:block;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:1.1rem}
+.menu{display:none;position:absolute;top:60px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:10px;border-bottom:1px solid var(--line)}.menu.open{display:flex}.drop-menu{position:static;border:0}}
+@media(max-width:600px){.post{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;line-height:1.6;color:var(--text);background:#fff}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}a{color:var(--primary);text-decoration:none}img{max-width:100%;display:block}
+.container{max-width:var(--max);margin:0 auto;padding:0 20px}
+section{padding:64px 0}.section-alt{background:var(--light)}.center{text-align:center}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.split{display:grid;gap:36px;grid-template-columns:1fr 1fr;align-items:center}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.muted{color:var(--muted)}.small{font-size:.85rem}
+
+/* buttons, headings */
+.btn{display:inline-block;padding:11px 22px;background:var(--primary);color:#fff;border:1px solid var(--primary);border-radius:8px;font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;margin:4px;transition:background .2s}
+.btn:hover{background:var(--primary-dark)}.btn-outline{background:transparent;border-color:rgba(255,255,255,.5)}
+.section-tag{color:var(--primary);font-weight:700;font-size:.85rem;margin-bottom:6px}
+.section-title{font-size:clamp(1.6rem,4vw,2.2rem)}
+.badge{display:inline-block;padding:4px 14px;border-radius:99px;background:rgba(251,191,36,.15);color:var(--gold);border:1px solid rgba(251,191,36,.5);font-size:.8rem;margin-bottom:18px}
+.badge-blue{background:var(--primary);color:#fff;border:0}
+.icon{width:46px;height:46px;border-radius:12px;background:rgba(37,99,235,.12);display:grid;place-items:center;font-size:1.4rem;margin-bottom:12px}
+.ticks{list-style:none;padding:0}.ticks li:before{content:"\2713  ";color:var(--primary);font-weight:700}
+
+/* placeholder photos: swap for real <img> tags */
+.photo{border-radius:14px;min-height:250px;display:grid;place-items:center;font-size:4rem;background:linear-gradient(135deg,#7c4a2d,#1f2937 60%,#0f766e)}
+.p2{background:linear-gradient(135deg,#8a5a3b,#7f1d1d 55%,#0f766e)}.p3{background:linear-gradient(135deg,#334155,#6366f1,#0ea5e9)}.p4{background:linear-gradient(135deg,#a16207,#334155)}.p5{background:linear-gradient(135deg,#065f46,#1e293b)}
+
+/* navbar */
+.navbar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:20}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:1.15rem}
+.menu{display:flex;gap:4px;align-items:center}
+.menu a,.drop-btn{padding:8px 12px;border-radius:8px;color:var(--text);background:none;border:0;font:inherit;font-size:.92rem;cursor:pointer}
+.menu a:hover,.drop-btn:hover{background:var(--light)}.menu a.active,.drop-btn.active{background:rgba(37,99,235,.12);color:var(--primary)}
+.dropdown{position:relative}.drop-menu{display:none;position:absolute;right:0;top:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px;min-width:140px}
+.dropdown.open .drop-menu{display:block}.drop-menu a{display:block}.burger{display:none}
+
+/* hero + page header */
+.hero{background:radial-gradient(circle at 20% 20%,#1e3a8a,transparent 55%),radial-gradient(circle at 80% 70%,#312e81,transparent 50%),#0b1224;color:#fff;text-align:center;padding:80px 0}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem)}.hero h1 span{color:var(--gold)}.hero p{max-width:620px;margin:0 auto 24px;color:#cbd5e1}
+.stats{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-top:44px}.stats b{display:block;font-size:1.8rem}.stats small{color:#94a3b8}
+.page-hero{background:var(--dark);color:#fff;text-align:center;padding:56px 0 44px}.page-hero p{color:#b6c0d4;margin:0 0 10px}
+.crumb{font-size:.85rem;color:#94a3b8}.crumb a{color:#60a5fa}
+
+/* newsletter, clients, testimonials, team */
+.newsletter{background:var(--dark);color:#fff;border-radius:16px;padding:36px;text-align:center;margin-top:44px}
+.newsletter form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.newsletter input{max-width:300px}
+.clients{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.clients span{padding:12px 22px;border:1px solid var(--line);border-radius:10px;font-weight:700;color:var(--muted)}
+.quote{font-style:italic}.team{text-align:center}.avatar{width:80px;height:80px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:2rem;color:#fff;background:linear-gradient(135deg,#3b82f6,#8b5cf6)}
+
+/* pricing + process */
+.price{font-size:2rem;font-weight:800}.price small{font-size:.9rem;color:var(--muted);font-weight:400}.popular{border:2px solid var(--primary)}
+.steps{counter-reset:s}.steps .card:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;font-weight:700;margin-bottom:10px}
+
+/* blog */
+.blog{display:grid;gap:28px;grid-template-columns:1fr 280px}
+.post{display:grid;grid-template-columns:240px 1fr;gap:18px;padding:0;overflow:hidden;margin-bottom:20px}.post .photo{border-radius:0;min-height:180px;font-size:3rem}.post-body{padding:18px}
+.side ul{padding:0;margin:0;list-style:none}.side li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:5px 12px;border-radius:99px;background:var(--light);font-size:.8rem;color:var(--muted)}
+
+/* gallery */
+.filters{display:flex;gap:8px;justify-content:center;margin-bottom:26px;flex-wrap:wrap}
+.filters button{padding:7px 18px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit}.filters button.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.gallery{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.gallery .photo{min-height:170px;font-size:2.6rem;cursor:zoom-in;position:relative}.gallery .photo small{position:absolute;bottom:8px;left:12px;font-size:.8rem;color:#fff}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:50;padding:20px}.lightbox.open{display:grid}
+.lightbox .photo{width:min(640px,100%);height:min(420px,70vh);font-size:6rem}.lightbox-close{position:absolute;top:10px;right:16px;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer}
+
+/* contact */
+.contact{display:grid;gap:28px;grid-template-columns:1fr 1.4fr}.info{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.row{display:grid;gap:12px;grid-template-columns:1fr 1fr}label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}.field{margin-bottom:12px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text)}
+.map{height:240px;border-radius:14px;display:grid;place-items:center;color:var(--muted);background:repeating-linear-gradient(45deg,var(--light),var(--light) 14px,var(--line) 14px,var(--line) 15px);margin-bottom:40px}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;background:#fff}summary{cursor:pointer;font-weight:600}
+.error{color:#dc2626;font-size:.85rem}.ok{color:#15803d}.newsletter .ok{color:#86efac}.newsletter .error{color:#fca5a5}
+
+/* footer */
+.footer{background:#0b1224;color:#cbd5e1;padding:48px 0 24px;font-size:.92rem}.footer h4{color:#fff;margin:0 0 10px}.footer a{display:block;color:#cbd5e1;padding:2px 0}
+.footer-grid{display:grid;gap:28px;grid-template-columns:2fr 1fr 1fr 1.4fr}.copyright{text-align:center;color:#64748b;border-top:1px solid #1e293b;margin:28px 20px 0;padding-top:16px}
+#to-top{position:fixed;right:16px;bottom:16px;width:42px;height:42px;border:0;border-radius:50%;background:var(--primary);color:#fff;font-size:1.2rem;cursor:pointer;display:none;z-index:15}
+.fade{animation:fade .4s ease}@keyframes fade{from{opacity:0}to{opacity:1}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* responsive */
+@media(max-width:860px){.blog,.contact{grid-template-columns:1fr}}
+@media(max-width:760px){.split{grid-template-columns:1fr}section{padding:44px 0}.footer-grid{grid-template-columns:1fr 1fr}
+.burger{display:block;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:1.1rem}
+.menu{display:none;position:absolute;top:60px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:10px;border-bottom:1px solid var(--line)}.menu.open{display:flex}.drop-menu{position:static;border:0}}
+@media(max-width:600px){.post{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.service-detail { padding: 80px 0; }
+.service-detail:nth-child(even) { background: var(--light); }
+.service-detail:nth-child(odd) { background: var(--white); }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.detail-grid.reverse { direction: rtl; }
+.detail-grid.reverse > * { direction: ltr; }
+.detail-content h2 { font-size: 1.85rem; font-weight: 800; margin-bottom: 1rem; }
+.detail-content p { color: var(--gray); line-height: 1.8; margin-bottom: 1.25rem; }
+.detail-list { list-style: none; margin-bottom: 1.5rem; }
+.detail-list li { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; color: var(--dark-gray); font-size: 0.95rem; }
+.detail-list li i { color: var(--primary); font-size: 0.85rem; }
+.detail-image img { width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); object-fit: cover; height: 360px; }
+.price-tag { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--primary); color: var(--white); padding: 0.5rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem; }
+
+.pricing { padding: 100px 0; background: var(--light); }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+.pricing-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+    position: relative;
+}
+.pricing-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: transparent; }
+.pricing-card.featured { border: 2px solid var(--primary); }
+.featured-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary);
+    color: var(--white);
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.pricing-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+.pricing-card .price { font-size: 2.5rem; font-weight: 800; color: var(--primary); margin-bottom: 0.25rem; }
+.pricing-card .price span { font-size: 1rem; color: var(--gray); font-weight: 400; }
+.pricing-card .desc { color: var(--gray); font-size: 0.9rem; margin-bottom: 1.5rem; }
+.pricing-features { list-style: none; text-align: left; margin-bottom: 1.5rem; }
+.pricing-features li { padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; color: var(--dark-gray); display: flex; align-items: center; gap: 0.5rem; }
+.pricing-features li i { color: #10b981; font-size: 0.8rem; }
+
+.process { padding: 100px 0; background: var(--white); }
+.process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; position: relative; }
+.process-steps::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    z-index: 0;
+}
+.step { text-align: center; position: relative; z-index: 1; }
+.step-number {
+    width: 80px;
+    height: 80px;
+    background: var(--white);
+    border: 3px solid var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    transition: var(--transition);
+}
+.step:hover .step-number { background: var(--primary); color: var(--white); transform: scale(1.08); }
+.step h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+.step p { color: var(--gray); font-size: 0.9rem; line-height: 1.6; }
+
+@media (max-width: 1024px) {
+    .detail-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .detail-grid.reverse { direction: ltr; }
+    .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    .process-steps::before { display: none; }
+}
+@media (max-width: 768px) {
+    .process-steps { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+}
+    </style>
+</head>
+<body>
+
+   <!-- Navbar -->
+    <nav class="navbar"> … </nav>
+
+    <div class="container">
+        <h1 class="fade-in">Our Services</h1>
+        <p class="fade-in stagger-1">Comprehensive repair solutions for every device in your life. Quality parts, expert hands, guaranteed results.</p>
+        <div class="breadcrumbs fade-in stagger-2">
+            <a href="index.html">Home</a> <i class="fas fa-chevron-right"></i> Services
+        </div>
+    </div>
+</header>
+
+<section class="service-detail">
+    <div class="container">
+        <div class="detail-grid">
+            <div class="detail-content fade-in">
+                <span class="price-tag"><i class="fas fa-tag"></i> Starting from $49</span>
+                <h2>Smartphone Repair</h2>
+                <p>From cracked screens to water damage, our smartphone repair service covers all major brands including iPhone, Samsung, Google Pixel, and more. We use only high-quality replacement parts that match or exceed OEM standards.</p>
+                <ul class="detail-list">
+                    <li><i class="fas fa-check"></i> Screen replacement & glass repair</li>
+                    <li><i class="fas fa-check"></i> Battery replacement & optimization</li>
+                    <li><i class="fas fa-check"></i> Charging port & dock connector fixes</li>
+                    <li><i class="fas fa-check"></i> Water damage recovery & cleaning</li>
+                    <li><i class="fas fa-check"></i> Camera & speaker repairs</li>
+                    <li><i class="fas fa-check"></i> Motherboard & logic board repairs</li>
+                </ul>
+                <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Book Repair</a>
+            </div>
+            <div class="detail-image fade-in stagger-2">
+                <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=700&h=450&fit=crop" alt="Phone repair" loading="lazy">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="service-detail">
+    <div class="container">
+        <div class="detail-grid reverse">
+            <div class="detail-content fade-in">
+                <span class="price-tag"><i class="fas fa-tag"></i> Starting from $79</span>
+                <h2>Laptop & Computer Repair</h2>
+                <p>Whether it's a slow performance issue, broken screen, or hardware failure, our laptop specialists diagnose and fix problems fast. We service all brands including MacBook, Dell, HP, Lenovo, and custom builds.</p>
+                <ul class="detail-list">
+                    <li><i class="fas fa-check"></i> Screen & keyboard replacement</li>
+                    <li><i class="fas fa-check"></i> SSD & RAM upgrades</li>
+                    <li><i class="fas fa-check"></i> Virus & malware removal</li>
+                    <li><i class="fas fa-check"></i> Overheating & fan repairs</li>
+                    <li><i class="fas fa-check"></i> Data recovery & backup</li>
+                    <li><i class="fas fa-check"></i> OS installation & optimization</li>
+                </ul>
+                <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Book Repair</a>
+            </div>
+            <div class="detail-image fade-in stagger-2">
+                <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=700&h=450&fit=crop" alt="Laptop repair" loading="lazy">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="service-detail">
+    <div class="container">
+        <div class="detail-grid">
+            <div class="detail-content fade-in">
+                <span class="price-tag"><i class="fas fa-tag"></i> Starting from $59</span>
+                <h2>Tablet & iPad Repair</h2>
+                <p>Tablets are essential for work and play. Our technicians are trained to handle delicate tablet repairs with precision, ensuring your device returns in perfect working condition.</p>
+                <ul class="detail-list">
+                    <li><i class="fas fa-check"></i> Cracked glass & digitizer replacement</li>
+                    <li><i class="fas fa-check"></i> Battery replacement</li>
+                    <li><i class="fas fa-check"></i> Software troubleshooting</li>
+                    <li><i class="fas fa-check"></i> Data recovery</li>
+                    <li><i class="fas fa-check"></i> Charging port repair</li>
+                    <li><i class="fas fa-check"></i> Button & connector fixes</li>
+                </ul>
+                <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Book Repair</a>
+            </div>
+            <div class="detail-image fade-in stagger-2">
+                <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=700&h=450&fit=crop" alt="Tablet repair" loading="lazy">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pricing">
+    <div class="container">
+        <div class="section-header fade-in">
+            <div class="overline"><i class="fas fa-dollar-sign"></i> Pricing</div>
+            <h2>Repair Pricing Plans</h2>
+            <p>Transparent pricing with no hidden fees. Choose the plan that fits your needs.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card fade-in stagger-1">
+                <h3>Basic Repair</h3>
+                <div class="price">$49<span>/service</span></div>
+                <p class="desc">Ideal for simple fixes and diagnostics.</p>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Free diagnostic</li>
+                    <li><i class="fas fa-check"></i> Screen protector install</li>
+                    <li><i class="fas fa-check"></i> Software cleanup</li>
+                    <li><i class="fas fa-check"></i> 30-day warranty</li>
+                    <li><i class="fas fa-check"></i> Standard turnaround</li>
+                </ul>
+                <a href="contact.html" class="btn btn-outline" style="width:100%">Get Started</a>
+            </div>
+            <div class="pricing-card featured fade-in stagger-2">
+                <span class="featured-badge">Most Popular</span>
+                <h3>Standard Repair</h3>
+                <div class="price">$99<span>/service</span></div>
+                <p class="desc">Our most comprehensive single-device repair.</p>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Free diagnostic</li>
+                    <li><i class="fas fa-check"></i> Premium parts</li>
+                    <li><i class="fas fa-check"></i> Data backup included</li>
+                    <li><i class="fas fa-check"></i> 90-day warranty</li>
+                    <li><i class="fas fa-check"></i> Same-day service</li>
+                </ul>
+                <a href="contact.html" class="btn btn-primary" style="width:100%">Get Started</a>
+            </div>
+            <div class="pricing-card fade-in stagger-3">
+                <h3>Business Support</h3>
+                <div class="price">$199<span>/month</span></div>
+                <p class="desc">Ongoing support for businesses with multiple devices.</p>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Unlimited diagnostics</li>
+                    <li><i class="fas fa-check"></i> Priority service</li>
+                    <li><i class="fas fa-check"></i> On-site visits</li>
+                    <li><i class="fas fa-check"></i> 1-year warranty</li>
+                    <li><i class="fas fa-check"></i> Dedicated account manager</li>
+                </ul>
+                <a href="contact.html" class="btn btn-outline" style="width:100%">Contact Sales</a>
+            </div>
+        </div>
+    </div>
+    </section>
+
+    <section class="process">
+    <div class="container">
+        <div class="section-header fade-in">
+            <div class="overline"><i class="fas fa-cogs"></i> How It Works</div>
+            <h2>Our Repair Process</h2>
+            <p>Simple, transparent, and hassle-free from start to finish.</p>
+        </div>
+        <div class="process-steps">
+            <div class="step fade-in stagger-1">
+                <div class="step-number">1</div>
+                <h3>Diagnose</h3>
+                <p>Bring your device in for a free, no-obligation diagnostic assessment.</p>
+            </div>
+            <div class="step fade-in stagger-2">
+                <div class="step-number">2</div>
+                <h3>Quote</h3>
+                <p>Receive a transparent quote with no hidden fees before any work begins.</p>
+            </div>
+            <div class="step fade-in stagger-3">
+                <div class="step-number">3</div>
+                <h3>Repair</h3>
+                <p>Our certified technicians fix your device using quality parts.</p>
+            </div>
+            <div class="step fade-in stagger-4">
+                <div class="step-number">4</div>
+                <h3>Return</h3>
+                <p>Pick up your fully functional device, backed by our warranty.</p>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- Footer -->
+    <footer class="footer"> … </footer>
+ 
+</body>
+</html>
